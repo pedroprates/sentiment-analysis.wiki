@@ -11,3 +11,21 @@ All the action happens on the `train.py` file. It should receive a couple of par
 5. **Learning Rate** - *--lr*: The learning rate of your training process. Again, the default value is 0.01, but feel free to change and try to achieve better performances.
 6. **Minimum** - *--minimum*: The minimum number of appearances of each word on the training data to be added to the network's vocabulary. The default value is 20. 
 7. **Polarity** - *--polarity*: The number of polarity of each word to be considered. This polarity is calculated as a log-ratio of the positive appearances over the negative appearances of each word on the training data. The default value is 0.05.
+
+
+With that said, the call for training the network is:
+```
+python train.py --reviews data/reviews.txt \
+                --labels data/labels.txt \
+                --output model \
+                --hidden 10 \
+                --lr 0.01 \
+                --minimum 20 \
+                --polarity 0.05
+```
+
+The training shouldn't take longer than one minute, and you should replace the paths on this code to the paths corresponding to those files on your environment. As soon as the training is completed, there will be 3 `.npy` files saved on your *output directory*:
+
+1. **weights_0_1.npy**: The trained weights from the input to the hidden layer 
+2. **weights_1_2.npy**: The trained weights from the hidden layer to the output layer
+3. **parameters.npy**: The parameters of the network. This file contains parameters such as: number of hidden nodes, learning rate, vocabulary and *word2index* dictionary to reproduce the trained network. 
